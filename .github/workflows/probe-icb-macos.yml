@@ -1,0 +1,16 @@
+name: Build ICB probes (macOS)
+
+on:
+  push:
+    branches: [tools/icb-gpu-range-probe]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build icb_gpu_range_test
+        run: clang -fobjc-arc -framework Metal -framework Foundation tools/icb_gpu_range_test.m -o icb_gpu_range_test
+      - name: Build icb_gpu_encode_test
+        run: clang -fobjc-arc -framework Metal -framework Foundation tools/icb_gpu_encode_test.m -o icb_gpu_encode_test
